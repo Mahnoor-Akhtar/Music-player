@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vite + React</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        // Check authentication status when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            const username = localStorage.getItem('username');
+            const role = localStorage.getItem('role');
+            
+            // Update navigation based on auth status
+            updateNavigation(username, role);
+            
+            // Handle CTA and Explore buttons
+            document.querySelectorAll('.explore-btn, .cta-button').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    if (username && role) {
+                        window.location.href = 'player.html';
+                    } else {
+                        window.location.href = 'auth.html';
+                    }
+                });
+            });
+            
+            // Handle newsletter form
+            const newsletterForm = document.querySelector('.newsletter-form');
+            if (newsletterForm) {
+                newsletterForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('Thank you for subscribing to our newsletter!');
+                    this.reset();
+                });
+            }
+        });
+        
+        function updateNavigation(username, role) {
+            const authButtons = document.querySelector('.auth-buttons');
+            const navLinks = document.querySelector('.nav-links');
+            
+            if (username && role) {
+                // User is logged in
+                if (authButtons) {
+                    authButtons.innerHTML = `
+                        <a href="auth.html" class="login-btn">Sign In</a>
+                        <a href="auth.html" class="signup-btn">Sign Up</a>
+                    `;
+                }
+                
+                // Add library link for logged-in users
+                if (navLinks) {
+                    const libraryLink = document.createElement('li');
+                    libraryLink.innerHTML = '<a href="library.html">Library</a>';
+                    navLinks.insertBefore(libraryLink, navLinks.children[2]);
+                }
+            }
+        }
+        
+        function logout() {
+            localStorage.removeItem('username');
+            localStorage.removeItem('role');
+            localStorage.removeItem('adminToken');
+            localStorage.removeItem('autoLogin');
+            window.location.reload();
+        }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
